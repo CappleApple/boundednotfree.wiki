@@ -493,12 +493,6 @@ NeoForge also creates `config/boundednotfree-common.toml`:
 | --- | --- | --- |
 | `strictMissingSelectors` | `false` | If true, any collected layout validation problem is fatal. Despite the name, this currently applies to every validation message. |
 
-## 0.x migration cleanup
-
-Version 1.0 removed parsed placeholders that never had production behavior: `rimMode`, `preferredDistance`, `distanceFalloff`, rule `weight`, `maxInstances`, `maxArea`, `minDistinctMatches`, structure `allowedBiomes`/`forbiddenBiomes`, profile diversity/weight fields, `requiredProfileCounts`, zone `strategy`/`polygonVertices`, `plannerGridSize`, and the legacy `terrainControlEnabled`/`terrainRules`/`maxTerrainShift` block. Old JSON containing them still loads because unknown fields are ignored, but remove them when updating the file.
-
-The old common-TOML placeholders `lockLayoutAfterWorldCreation` and `writeExampleConfig` were also removed; layout locking is controlled per JSON dimension and the default JSON is always created when missing.
-
 ## Validation and inspection
 
 - `/worldlayout validate` reports unresolved selectors, impossible ranges, unavailable rim influence, and required-structure shortfalls.
